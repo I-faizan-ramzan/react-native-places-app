@@ -8,7 +8,7 @@ import { useState } from "react";
 import { Colors } from "../../constants/colors";
 import OutlinedButton from "../UI/OutlinedButton";
 
-export default function ImagePicker() {
+export default function ImagePicker({ onTakeImage }) {
   const [pickedImage, setPickedImage] = useState();
   const [cameraPermissionInformation, requestPermission] =
     useCameraPermissions();
@@ -40,6 +40,7 @@ export default function ImagePicker() {
     });
     if (!image.canceled) {
       setPickedImage(image.assets[0].uri);
+      onTakeImage(image.assets[0].uri);
     }
     // setPickedImage(image.assets[0].uri);
   }
@@ -70,5 +71,7 @@ const styles = StyleSheet.create({
   image: {
     width: "100%",
     height: "100%",
+    overflow: "hidden",
+    borderRadius: 8,
   },
 });
